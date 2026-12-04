@@ -16,8 +16,6 @@ const contactFields = [
   { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true },
   { name: 'phone', label: 'Телефон', type: 'tel', autoComplete: 'tel', required: true },
   { name: 'company', label: 'Компания', type: 'text', autoComplete: 'organization', required: false },
-  { name: 'material', label: 'Материал детали', type: 'text', autoComplete: 'off', required: false },
-  { name: 'machine', label: 'Оборудование', type: 'text', autoComplete: 'off', required: false },
 ] as const;
 
 export default function AbrasiveForm() {
@@ -92,45 +90,72 @@ export default function AbrasiveForm() {
           <label htmlFor="website">Website</label>
           <input id="website" name="website" type="text" value={formData.website} onChange={handleChange} maxLength={FIELD_LIMITS.website} tabIndex={-1} autoComplete="off" />
         </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="min-w-0">
-            <label htmlFor="category" className="mb-1 block text-sm font-medium text-gray-700">Категория продукции</label>
-            <select id="category" name="category" value={selection.category} onChange={(event) => select({ category: event.target.value, product: '', source: '' })} className="form-input">
-              <option value="">Помогите с подбором</option>
-              {catalogCategories.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
-            </select>
+        <div className="space-y-4">
+          <div>
+            <h3 className="text-base font-extrabold text-ink">Что нужно подобрать</h3>
+            <p className="mt-1 text-sm text-ink/75">Если не знаете спецификацию, опишите задачу своими словами.</p>
           </div>
-          <div className="min-w-0">
-            <label htmlFor="operation" className="mb-1 block text-sm font-medium text-gray-700">Операция (если известна)</label>
-            <select id="operation" name="operation" value={formData.operation} onChange={handleChange} className="form-input">
-              <option value="">Уточню в описании задачи</option>
-              {OPERATION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select>
-          </div>
-          {contactFields.map((field) => (
-            <div key={field.name} className="min-w-0">
-              <label htmlFor={field.name} className="mb-1 block text-sm font-medium text-gray-700">{field.label}{field.required ? ' *' : ''}</label>
-              <input id={field.name} name={field.name} type={field.type} autoComplete={field.autoComplete} required={field.required} value={formData[field.name]} onChange={handleChange} maxLength={FIELD_LIMITS[field.name]} className="form-input" />
+          {selection.source === 'catalog' && category && (
+            <div className="rounded-lg border border-accent/20 bg-paper-soft p-3 text-sm text-ink" role="status">
+              <p>Из каталога: <strong>{category.title}</strong></p>
+              {product && (
+                <div className="mt-2 border-t border-ink/10 pt-2">
+                  <p>Фото для ориентира: <strong>{product.caption}</strong></p>
+                  <button type="button" onClick={() => select({ ...selection, product: '' })} className="mt-1 min-h-11 text-accent-dark underline">Убрать фото</button>
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-        {product && (
-          <div className="rounded-lg border border-accent/20 bg-accent/5 p-3 text-sm text-ink/80" role="status">
-            <p>Выбран товар: <strong>{product.caption}</strong></p>
-            <button type="button" onClick={() => select({ ...selection, product: '' })} className="mt-1 text-accent-dark underline">Убрать выбранный товар</button>
+          )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="category" className="mb-1 block text-sm font-medium text-gray-700">Категория продукции</label>
+              <select id="category" name="category" value={selection.category} onChange={(event) => select({ category: event.target.value, product: '', source: '' })} className="form-input">
+                <option value="">Помогите с подбором</option>
+                {catalogCategories.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="operation" className="mb-1 block text-sm font-medium text-gray-700">Операция (если известна)</label>
+              <select id="operation" name="operation" value={formData.operation} onChange={handleChange} className="form-input">
+                <option value="">Уточню в описании задачи</option>
+                {OPERATION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="material" className="mb-1 block text-sm font-medium text-gray-700">Материал детали</label>
+              <input id="material" name="material" value={formData.material} onChange={handleChange} maxLength={FIELD_LIMITS.material} className="form-input" />
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="machine" className="mb-1 block text-sm font-medium text-gray-700">Оборудование</label>
+              <input id="machine" name="machine" value={formData.machine} onChange={handleChange} maxLength={FIELD_LIMITS.machine} className="form-input" />
+            </div>
           </div>
-        )}
-        <div>
-          <label htmlFor="comments" className="mb-1 block text-sm font-medium text-gray-700">Опишите задачу</label>
-          <textarea id="comments" name="comments" rows={4} maxLength={FIELD_LIMITS.comments} placeholder="Размеры, материал, объём потребности и требования к обработке" value={formData.comments} onChange={handleChange} className="form-textarea" />
+          <div>
+            <label htmlFor="comments" className="mb-1 block text-sm font-medium text-gray-700">Опишите задачу</label>
+            <textarea id="comments" name="comments" rows={3} maxLength={FIELD_LIMITS.comments} aria-describedby="task-hint" value={formData.comments} onChange={handleChange} className="form-textarea" />
+            <p id="task-hint" className="mt-1 text-xs text-gray-600">Если известны, укажите размеры, объём потребности и требования к обработке.</p>
+          </div>
         </div>
-        <p className="text-xs text-gray-600">* Обязательные поля. Для подбора достаточно описать вашу задачу — технические параметры можно уточнить с инженером.</p>
+        <div className="space-y-4 border-t border-ink/10 pt-5">
+          <div>
+            <h3 className="text-base font-extrabold text-ink">Как с вами связаться</h3>
+            <p className="mt-1 text-xs text-gray-600">Поля со звёздочкой обязательны.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {contactFields.map((field) => (
+              <div key={field.name} className="min-w-0">
+                <label htmlFor={field.name} className="mb-1 block text-sm font-medium text-gray-700">{field.label}{field.required ? ' *' : ''}</label>
+                <input id={field.name} name={field.name} type={field.type} autoComplete={field.autoComplete} required={field.required} value={formData[field.name]} onChange={handleChange} maxLength={FIELD_LIMITS[field.name]} className="form-input" />
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="flex items-start gap-2.5">
           <input type="checkbox" id="consent" name="consent" checked={formData.consent} onChange={handleChange} required className="mt-1 h-4 w-4 shrink-0 rounded border-black/30 text-accent focus:ring-accent" />
           <label htmlFor="consent" className="text-sm text-gray-600">Даю согласие на <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-accent-dark underline hover:text-accent">обработку персональных данных</a> в соответствии с политикой конфиденциальности</label>
         </div>
         <div className="text-center">
-          <button type="submit" disabled={isSubmitting || !formData.consent} className="btn-primary w-full disabled:pointer-events-none disabled:opacity-50 md:w-auto">{isSubmitting ? 'Отправка…' : 'Отправить заявку'}</button>
+          <button type="submit" disabled={isSubmitting} className="btn-primary w-full disabled:pointer-events-none disabled:opacity-50 md:w-auto">{isSubmitting ? 'Отправка…' : 'Отправить заявку'}</button>
         </div>
       </fieldset>
       <p role="status" aria-live="polite" className={`text-center text-sm ${status === 'error' ? 'text-red-600' : 'text-green-600'}`}>{submitMessage}</p>

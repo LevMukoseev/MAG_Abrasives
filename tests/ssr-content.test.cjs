@@ -25,3 +25,23 @@ test('a new inquiry does not silently request roll grinding', () => {
   assert.ok(!/<option value="grinding_rolls" selected/.test(operation));
   assert.match(html, /name="consent"[^>]*required/);
 });
+
+test('catalogue detail separates a general inquiry from attaching the visible example', () => {
+  const { default: CategoryModal } = loadTypeScript('src/components/CategoryModal.tsx');
+  const { catalogCategories } = loadTypeScript('src/lib/catalogCategories.ts');
+  const render = (category) => renderToStaticMarkup(React.createElement(InquiryProvider, null,
+    React.createElement(CategoryModal, { category, onClose() {} })));
+  const buttons = (html) => Array.from(html.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g), (match) => match[1]);
+  const withPhotos = buttons(render(catalogCategories[0]));
+  assert.ok(withPhotos.includes('Запросить подбор по категории'));
+  assert.ok(withPhotos.includes('Приложить это фото к заявке'));
+  const withoutPhotos = buttons(render(catalogCategories.find((category) => !category.gallery.length)));
+  assert.ok(withoutPhotos.includes('Запросить подбор по категории'));
+  assert.ok(!withoutPhotos.includes('Приложить это фото к заявке'));
+});
+
+test('inquiry asks for the task before contacts and uses native consent validation', () => {
+  const html = renderToStaticMarkup(React.createElement(InquiryProvider, null, React.createElement(AbrasiveForm)));
+  assert.ok(html.indexOf('id="comments"') < html.indexOf('id="email"'));
+  assert.doesNotMatch(html.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0] || '', /disabled=""/);
+});

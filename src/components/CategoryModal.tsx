@@ -49,8 +49,8 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
 
   const active = category.gallery[index];
 
-  const requestSpecification = () => {
-    select({ category: category.slug, product: active?.src || '', source: 'catalog' });
+  const requestSpecification = (product = '') => {
+    select({ category: category.slug, product, source: 'catalog' });
     onClose();
     requestAnimationFrame(() => {
       document.getElementById('form')?.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -169,13 +169,24 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
 
             {category.deliveryNote && <p className="mt-3 text-sm text-ink/70">{category.deliveryNote}</p>}
 
-            <button
-              type="button"
-              onClick={requestSpecification}
-              className="mt-5 inline-flex items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-accent/25 transition hover:bg-accent-dark md:mt-auto"
-            >
-              Запросить цену и спецификацию
-            </button>
+            <div className="mt-5 grid gap-2 border-t border-ink/10 pt-4">
+              <button
+                type="button"
+                onClick={() => requestSpecification()}
+                className="btn-primary justify-center text-center"
+              >
+                Запросить подбор по категории
+              </button>
+              {active && (
+                <button
+                  type="button"
+                  onClick={() => requestSpecification(active.src)}
+                  className="min-h-11 rounded-lg px-3 text-sm font-bold text-accent-dark underline underline-offset-4 hover:bg-paper-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  Приложить это фото к заявке
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
