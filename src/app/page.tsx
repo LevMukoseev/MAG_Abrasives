@@ -2,7 +2,6 @@ import Image from 'next/image';
 import AbrasiveForm from '@/components/AbrasiveForm';
 import FeaturesAccordion from '@/components/FeaturesAccordion';
 import type { Feature } from '@/components/FeaturesAccordion';
-import Tabs from '@/components/Tabs';
 import Reveal from '@/components/Reveal';
 import StatCounter from '@/components/StatCounter';
 import CatalogSection from '@/components/CatalogSection';
@@ -324,16 +323,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Операции / вкладки */}
-      <section id="applications" className="scroll-mt-24 bg-paper-soft py-16 md:py-20">
+      <section id="applications" className="scroll-mt-24 bg-paper-soft py-10 md:py-16">
         <div className="container mx-auto px-4">
-          <Reveal className="mx-auto mb-11 max-w-2xl text-center">
+          <div className="mx-auto mb-5 max-w-5xl">
             <span className="section-eyebrow">Применение</span>
             <h2 className="text-3xl font-black text-ink sm:text-4xl">Круги для ваших операций</h2>
-          </Reveal>
-          <Reveal className="mx-auto max-w-6xl" delay={100}>
-            <Tabs tabs={tabContent} />
-          </Reveal>
+            <p className="mt-2 text-sm text-ink/70">Откройте операцию, чтобы посмотреть рекомендации и таблицы спецификаций.</p>
+          </div>
+          <div className="mx-auto max-w-5xl overflow-hidden rounded-xl2 border border-ink/10 bg-paper">
+            {tabContent.map(({ title, content }) => (
+              <details key={title} className="min-w-0 border-b border-ink/10 last:border-b-0">
+                <summary className="cursor-pointer px-4 py-3 font-bold leading-snug text-ink marker:text-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-dark sm:px-6">
+                  {title}
+                </summary>
+                <div className="min-w-0 border-t border-ink/10 px-4 py-5 sm:px-6">
+                  {content}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

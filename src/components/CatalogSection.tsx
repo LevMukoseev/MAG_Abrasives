@@ -6,12 +6,26 @@ import Reveal from './Reveal';
 import CategoryModal from './CategoryModal';
 import { catalogCategories, type CatalogCategory } from '@/lib/catalogCategories';
 
-/** Лифлет, который отдаём по кнопке «Весь каталог». */
 const CATALOG_PDF = '/Лифлет по кругам GD-Abrasives 2026.pdf';
+
+const catalogTasks: { label: string; categories: string[] | null }[] = [
+  { label: 'Все категории', categories: null },
+  { label: 'Шлифование и доводка', categories: ['grinding-wheels', 'diamond-cbn', 'discs-125-400', 'non-woven', 'belts-paper'] },
+  { label: 'Резка и фрезерование', categories: ['cutoff-large', 'discs-125-400', 'circular-saws', 'milling-cutters'] },
+  { label: 'Правка кругов', categories: ['diamond-rolls'] },
+  { label: 'Металлография', categories: ['lab'] },
+  { label: 'Валки для прокатки', categories: ['mill-rolls'] },
+  { label: 'Литьё и обработка отливок', categories: ['silica-suspension', 'casting-machines'] },
+];
 
 export default function CatalogSection() {
   const [openCategory, setOpenCategory] = useState<CatalogCategory | null>(null);
+  const [selectedTask, setSelectedTask] = useState(catalogTasks[0]);
   const closeCategory = useCallback(() => setOpenCategory(null), []);
+  const taskCategories = selectedTask.categories;
+  const visibleCategories = taskCategories
+    ? catalogCategories.filter(({ slug }) => taskCategories.includes(slug))
+    : catalogCategories;
 
   return (
     <section id="catalog" className="scroll-mt-24 bg-paper py-16 md:py-20">
@@ -42,8 +56,28 @@ export default function CatalogSection() {
           </div>
         </Reveal>
 
+        <div className="mb-5" role="group" aria-labelledby="catalog-task-heading">
+          <h3 id="catalog-task-heading" className="mb-3 text-base font-bold text-ink">Подобрать по задаче</h3>
+          <div className="flex flex-wrap gap-2">
+            {catalogTasks.map((task) => (
+              <button
+                key={task.label}
+                type="button"
+                aria-pressed={selectedTask === task}
+                onClick={() => setSelectedTask(task)}
+                className="min-h-11 rounded-full border border-ink/[0.15] px-4 py-2 text-sm font-bold text-ink transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark aria-pressed:bg-ink aria-pressed:text-white"
+              >
+                {task.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-ink/70" role="status">
+            Категорий в подборке: {visibleCategories.length} из {catalogCategories.length}
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {catalogCategories.map((c, i) => (
+          {visibleCategories.map((c, i) => (
             <Reveal key={c.slug} delay={Math.min(i, 7) * 45}>
               <button
                 type="button"
