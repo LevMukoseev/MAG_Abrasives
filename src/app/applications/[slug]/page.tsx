@@ -123,6 +123,29 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
           </div>
         </section>
 
+        <nav aria-labelledby="other-applications-title" className="border-y border-ink/10 bg-white py-6 sm:py-8">
+          <div className="container mx-auto px-4">
+            <h2 id="other-applications-title" className="mb-4 text-lg font-extrabold text-ink">
+              Другие операции
+            </h2>
+            <ul className="flex flex-wrap gap-2.5 sm:gap-3">
+              {applicationPages
+                .filter((application) => application.slug !== entry.slug)
+                .map((application) => (
+                  <li key={application.slug}>
+                    <Link
+                      href={applicationPath(application.slug)}
+                      prefetch={false}
+                      className="inline-flex min-h-11 max-w-full items-center rounded-full border border-ink/[0.15] px-4 py-2 text-sm font-bold leading-snug text-accent-dark transition hover:border-accent/50 hover:bg-accent/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
+                    >
+                      {application.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </nav>
+
         <section id="form" className="scroll-mt-24 bg-paper-soft py-12 sm:py-16">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl">

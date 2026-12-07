@@ -192,11 +192,11 @@ test('SSR has visible catalogue content and all local image/PDF references exist
   for (const anchor of anchors) assert.ok(ids.has(anchor), `Missing anchor #${anchor}`);
 });
 
-test('application pages retain the 14 tables and prefill the inquiry on direct entry', async () => {
+test('application pages expose metadata, related links, tables and prefilled inquiries in the initial response', async () => {
   const homepage = await (await fetch(base)).text();
   assert.doesNotMatch(homepage, /<table\b/);
   let totalTables = 0;
-  for (const { slug, title, category, operation, documents } of applicationPages) {
+  for (const { slug, title, description, category, operation, documents } of applicationPages) {
     const path = applicationPath(slug);
     assert.ok(homepage.includes(`href="${path}"`), path);
     const response = await fetch(base + path);
@@ -205,6 +205,13 @@ test('application pages retain the 14 tables and prefill the inquiry on direct e
     const html = await response.text();
     assert.ok(html.includes(`rel="canonical" href="https://gd-abrasives.ru${path}"`), path);
     assert.ok(html.includes(`<title>${title} | GD-Abrasives</title>`), path);
+    assert.ok(html.includes(`name="description" content="${description}"`), path);
+    assert.ok(html.includes(`property="og:title" content="${title} | GD-Abrasives"`), path);
+    assert.deepEqual(Array.from(html.matchAll(/<h1\b[^>]*>([^<]+)<\/h1>/g), (match) => match[1]), [title], path);
+    const related = html.match(/<nav\b[^>]*aria-labelledby="other-applications-title"[^>]*>(.*?)<\/nav>/s)?.[1];
+    assert.ok(related, path);
+    const relatedHrefs = Array.from(related.matchAll(/href="([^"]+)"/g), (match) => match[1]);
+    assert.deepEqual(relatedHrefs, applicationPages.filter((entry) => entry.slug !== slug).map((entry) => applicationPath(entry.slug)), path);
     assert.ok(html.includes(`value="${category}" selected=""`), path);
     assert.ok(html.includes(`value="${operation}" selected=""`), path);
     assert.ok(html.includes('id="form"'), path);
