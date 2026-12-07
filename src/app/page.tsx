@@ -103,32 +103,32 @@ export default function Home() {
       {/* Hero */}
       <section id="hero" className="relative overflow-hidden bg-ink text-white">
         <div className="container mx-auto px-4">
-          <div className="grid items-center gap-10 pb-14 pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 lg:pb-20 lg:pt-36">
+          <div className="grid items-center gap-6 pb-8 pt-20 sm:gap-10 sm:pb-14 sm:pt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 lg:pb-20 lg:pt-36">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-light">
+              <span className="text-xs font-extrabold uppercase tracking-[0.1em] text-accent-light sm:tracking-[0.14em]">
                 Абразивный инструмент · станки · валки · метрология
               </span>
-              <h1 className="mt-4 text-balance text-4xl font-black leading-[1.05] sm:text-5xl lg:text-[52px]">
+              <h1 className="mt-2 text-balance text-[32px] font-black leading-[1.02] sm:mt-4 sm:text-5xl sm:leading-[1.05] lg:text-[52px]">
                 Один поставщик — весь цикл обработки металла
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-[17px]">
+              <p className="mt-3 max-w-xl text-base leading-snug text-white/70 sm:mt-5 sm:text-[17px] sm:leading-relaxed">
                 От шлифовального круга до кованого прокатного валка и лабораторного твердомера.
                 Поставки от производителей в Россию и СНГ с подбором спецификации под вашу задачу.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#form" className="btn-primary">
+              <div className="mt-4 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:gap-3">
+                <a href="#form" className="btn-primary text-sm sm:text-base">
                   Подобрать инструмент
                 </a>
                 <a
                   href="#catalog"
-                  className="inline-flex items-center justify-center rounded-lg border-2 border-white/25 px-6 py-3.5 text-[15px] font-extrabold text-white transition hover:border-white/60"
+                  className="inline-flex items-center justify-center rounded-lg border-2 border-white/25 px-6 py-2.5 text-sm font-extrabold text-white transition hover:border-white/60 sm:py-3.5 sm:text-[15px]"
                 >
                   Смотреть каталог →
                 </a>
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl2 shadow-2xl lg:aspect-[5/4]">
+            <div className="relative aspect-video overflow-hidden rounded-xl2 shadow-2xl sm:aspect-[4/3] lg:aspect-[5/4]">
               <Image
                 src="/images/catalog/ya-wheels-studio.jpg"
                 alt="Шлифовальные круги GD-Abrasives"

@@ -62,13 +62,11 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
     <dialog
       ref={dialogRef}
       aria-label={category.title}
-      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-4xl overflow-y-auto rounded-xl2 border-0 bg-paper p-0 text-ink shadow-2xl [overflow-wrap:anywhere] backdrop:bg-ink/70"
+      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-4xl overflow-hidden rounded-xl2 border-0 bg-paper p-0 text-ink shadow-2xl [overflow-wrap:anywhere] backdrop:bg-ink/70"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      <div
-        className="relative w-full"
-      >
+      <div className="relative grid max-h-[90dvh] w-full grid-rows-[minmax(0,1fr)_auto]">
         <button
           type="button"
           onClick={onClose}
@@ -78,7 +76,12 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
           ×
         </button>
 
-        <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div
+          className="grid min-h-0 overflow-y-auto overscroll-contain md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+          role="region"
+          aria-label="Фото и описание"
+          tabIndex={0}
+        >
           {/* Галерея */}
           <div className="rounded-t-xl2 bg-paper-soft p-4 md:rounded-l-xl2 md:rounded-tr-none md:p-6">
             {active ? (
@@ -168,15 +171,12 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
             </p>
 
             {category.deliveryNote && <p className="mt-3 text-sm text-ink/70">{category.deliveryNote}</p>}
-
-            <button
-              type="button"
-              onClick={requestSpecification}
-              className="mt-5 inline-flex items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-accent/25 transition hover:bg-accent-dark md:mt-auto"
-            >
-              Запросить цену и спецификацию
-            </button>
           </div>
+        </div>
+        <div className="flex justify-end border-t border-ink/10 bg-paper px-4 py-3 md:px-6">
+          <button type="button" onClick={requestSpecification} className="btn-primary w-full px-3 text-sm md:w-auto">
+            Запросить цену и спецификацию
+          </button>
         </div>
       </div>
     </dialog>

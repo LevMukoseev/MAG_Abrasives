@@ -100,17 +100,11 @@ export default function AbrasiveForm() {
               {catalogCategories.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
             </select>
           </div>
-          <div className="min-w-0">
-            <label htmlFor="operation" className="mb-1 block text-sm font-medium text-gray-700">Операция (если известна)</label>
-            <select id="operation" name="operation" value={formData.operation} onChange={handleChange} className="form-input">
-              <option value="">Уточню в описании задачи</option>
-              {OPERATION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select>
-          </div>
-          {contactFields.map((field) => (
+
+          {contactFields.filter((field) => field.required).map((field) => (
             <div key={field.name} className="min-w-0">
-              <label htmlFor={field.name} className="mb-1 block text-sm font-medium text-gray-700">{field.label}{field.required ? ' *' : ''}</label>
-              <input id={field.name} name={field.name} type={field.type} autoComplete={field.autoComplete} required={field.required} value={formData[field.name]} onChange={handleChange} maxLength={FIELD_LIMITS[field.name]} className="form-input" />
+              <label htmlFor={field.name} className="mb-1 block text-sm font-medium text-gray-700">{field.label} *</label>
+              <input id={field.name} name={field.name} type={field.type} autoComplete={field.autoComplete} required value={formData[field.name]} onChange={handleChange} maxLength={FIELD_LIMITS[field.name]} className="form-input" />
             </div>
           ))}
         </div>
@@ -124,6 +118,24 @@ export default function AbrasiveForm() {
           <label htmlFor="comments" className="mb-1 block text-sm font-medium text-gray-700">Опишите задачу</label>
           <textarea id="comments" name="comments" rows={4} maxLength={FIELD_LIMITS.comments} placeholder="Размеры, материал, объём потребности и требования к обработке" value={formData.comments} onChange={handleChange} className="form-textarea" />
         </div>
+        <details className="rounded-lg border border-black/10 p-4">
+          <summary className="cursor-pointer font-medium text-ink">Добавить параметры</summary>
+          <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="operation" className="mb-1 block text-sm font-medium text-gray-700">Операция (если известна)</label>
+              <select id="operation" name="operation" value={formData.operation} onChange={handleChange} className="form-input">
+                <option value="">Уточню в описании задачи</option>
+                {OPERATION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </div>
+            {contactFields.filter((field) => !field.required).map((field) => (
+              <div key={field.name} className="min-w-0">
+                <label htmlFor={field.name} className="mb-1 block text-sm font-medium text-gray-700">{field.label}</label>
+                <input id={field.name} name={field.name} type={field.type} autoComplete={field.autoComplete} value={formData[field.name]} onChange={handleChange} maxLength={FIELD_LIMITS[field.name]} className="form-input" />
+              </div>
+            ))}
+          </div>
+        </details>
         <p className="text-xs text-gray-600">* Обязательные поля. Для подбора достаточно описать вашу задачу — технические параметры можно уточнить с инженером.</p>
         <div className="flex items-start gap-2.5">
           <input type="checkbox" id="consent" name="consent" checked={formData.consent} onChange={handleChange} required className="mt-1 h-4 w-4 shrink-0 rounded border-black/30 text-accent focus:ring-accent" />
