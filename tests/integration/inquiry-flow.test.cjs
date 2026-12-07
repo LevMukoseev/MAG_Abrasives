@@ -196,7 +196,7 @@ test('application pages expose metadata, related links, tables and prefilled inq
   const homepage = await (await fetch(base)).text();
   assert.doesNotMatch(homepage, /<table\b/);
   let totalTables = 0;
-  for (const { slug, title, description, category, operation, documents } of applicationPages) {
+  for (const { slug, title, description, sections, category, operation, documents } of applicationPages) {
     const path = applicationPath(slug);
     assert.ok(homepage.includes(`href="${path}"`), path);
     const response = await fetch(base + path);
@@ -210,8 +210,12 @@ test('application pages expose metadata, related links, tables and prefilled inq
     assert.deepEqual(Array.from(html.matchAll(/<h1\b[^>]*>([^<]+)<\/h1>/g), (match) => match[1]), [title], path);
     const related = html.match(/<nav\b[^>]*aria-labelledby="other-applications-title"[^>]*>(.*?)<\/nav>/s)?.[1];
     assert.ok(related, path);
-    const relatedHrefs = Array.from(related.matchAll(/href="([^"]+)"/g), (match) => match[1]);
-    assert.deepEqual(relatedHrefs, applicationPages.filter((entry) => entry.slug !== slug).map((entry) => applicationPath(entry.slug)), path);
+    const relatedLinks = Array.from(related.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g), (match) => match.slice(1));
+    assert.deepEqual(relatedLinks, applicationPages.filter((entry) => entry.slug !== slug).map((entry) => [applicationPath(entry.slug), entry.linkLabel]), path);
+    for (const { id } of sections) {
+      assert.ok(html.includes(`href="#${id}"`), path);
+      assert.equal(html.match(new RegExp(`\\bid="${id}"`, 'g'))?.length, 1, `${path}#${id}`);
+    }
     assert.ok(html.includes(`value="${category}" selected=""`), path);
     assert.ok(html.includes(`value="${operation}" selected=""`), path);
     assert.ok(html.includes('id="form"'), path);

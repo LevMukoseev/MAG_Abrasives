@@ -90,6 +90,17 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
               <a href="#form" className="btn-primary">Подобрать круг</a>
               <a href="#application-documents" className="btn-secondary">Документы</a>
             </div>
+            <nav aria-label="Спецификации на странице" className="mt-5">
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {entry.sections.map(({ id, label }) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className="inline-flex min-h-11 items-center text-sm font-bold text-white/90 underline underline-offset-4 hover:text-white">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </section>
 
@@ -126,7 +137,7 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
         <nav aria-labelledby="other-applications-title" className="border-y border-ink/10 bg-white py-6 sm:py-8">
           <div className="container mx-auto px-4">
             <h2 id="other-applications-title" className="mb-4 text-lg font-extrabold text-ink">
-              Другие операции
+              Круги для других операций
             </h2>
             <ul className="flex flex-wrap gap-2.5 sm:gap-3">
               {applicationPages
@@ -138,7 +149,7 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
                       prefetch={false}
                       className="inline-flex min-h-11 max-w-full items-center rounded-full border border-ink/[0.15] px-4 py-2 text-sm font-bold leading-snug text-accent-dark transition hover:border-accent/50 hover:bg-accent/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
                     >
-                      {application.title}
+                      {application.linkLabel}
                     </Link>
                   </li>
                 ))}

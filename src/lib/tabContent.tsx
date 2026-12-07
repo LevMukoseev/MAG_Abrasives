@@ -106,7 +106,7 @@ export const tabContent = [
           />
         </div>
 
-        <h4 className="text-xl font-extrabold text-ink mb-4">Круги для рабочих валков горячей прокатки (ГП)</h4>
+        <h4 id="hot-rolling-wheels" className="text-xl font-extrabold text-ink mb-4 scroll-mt-24">Круги для рабочих валков горячей прокатки (ГП)</h4>
         <div className="flex min-w-0 flex-col gap-8 mb-4">
           <p className="text-ink/70">В качестве материалов для валков используются чугун с длительным сроком службы (ICDP), сталь с высоким содержанием хрома (High-Cr) и быстрорежущая сталь (HSS). Требования к поверхности валков ГП ниже, чем к валкам холодной прокатки.</p>
           <Image
@@ -145,7 +145,7 @@ export const tabContent = [
           />
         </div>
 
-        <h4 className="text-xl font-extrabold text-ink mb-4">Круги для рабочих валков холодной прокатки (ХП)</h4>
+        <h4 id="cold-rolling-wheels" className="text-xl font-extrabold text-ink mb-4 scroll-mt-24">Круги для рабочих валков холодной прокатки (ХП)</h4>
         <div className="flex min-w-0 flex-col gap-8 mb-4">
           <p className="text-ink/70">С поверхности валка снимается меньше металла, но при этом требуется высокое качество поверхности. Диаметр рабочего валка составляет приблизительно от 300 до 900 мм, а длина составляет 2500-5000 мм. Размер абразивного зерна колеблется от F36 до 120 по FEPA. В качестве материалов для валков в основном используются кованая и быстрорежущая сталь (HSS).</p>
           <Image
@@ -190,7 +190,7 @@ export const tabContent = [
           />
         </div>
 
-        <h4 className="text-xl font-extrabold text-ink mb-4">Круги для опорных валков на горячие и холодные прокатные станы</h4>
+        <h4 id="backup-roll-wheels" className="text-xl font-extrabold text-ink mb-4 scroll-mt-24">Круги для опорных валков на горячие и холодные прокатные станы</h4>
         <p className="text-ink/70 mb-4">Опорные валки передают и поддерживают давление на рабочие валки. Они имеют больший диаметр, чем рабочие валки (до 1600 мм в диаметре). Валки бывают литыми или коваными. Опорные валки обычно изготавливаются из хромистой стали с содержанием хрома от 2 до 5 %. В некоторых случаях используется чугун с двойным литьём и быстрорежущая сталь (HSS). Опорные валки шлифуют не так часто, как рабочие, но, как правило, с них удаляется значительно больше материала (до 2 мм и более в диаметре). Зернистость обычно варьируется от 30 до 46 для достижения требуемой степени обработки поверхности.</p>
 
         <p className="text-ink/70 mb-4">На опорные валки обычно используются шлифовальные круги из обычного или белого оксида алюминия. Для более высокой скорости съёма и стойкости круга мы также добавляем зерно <span className="text-accent font-bold">NQN</span> последнего поколения от 20 до 40% или Vortex (<span className="text-ink font-extrabold">АА</span>).</p>
@@ -383,7 +383,7 @@ export const tabContent = [
             </ul>
           </div>
 
-          <h4 className="text-xl font-extrabold text-ink pt-2">Типоразмеры кругов</h4>
+          <h4 id="cutoff-wheel-sizes" className="text-xl font-extrabold text-ink pt-2 scroll-mt-24">Типоразмеры отрезных кругов T41 и T42</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="min-w-0">
               <p className="text-sm font-bold text-ink mb-2">TYPE T41 — TAPERED</p>
@@ -469,7 +469,7 @@ export const tabContent = [
             </div>
           </div>
 
-          <h4 className="text-xl font-extrabold text-ink pt-4">Кинематика процесса резания</h4>
+          <h4 id="cutting-methods" className="text-xl font-extrabold text-ink pt-4 scroll-mt-24">Схемы резки</h4>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { src: '/images/cut-pendulum.jpg', alt: 'Маятниковая отрезка', label: 'Маятниковая отрезка' },
@@ -499,7 +499,7 @@ export const tabContent = [
     title: 'Шлифовка торцов пружин',
     content: (
       <div>
-        <h3 className="text-2xl font-extrabold text-ink mb-4">Шлифовка торцев пружин</h3>
+        <h3 className="text-2xl font-extrabold text-ink mb-4">Шлифовка торцов пружин</h3>
         <div className="space-y-6 text-ink/80">
           <p>Шлифование торцев пружин — одна из наиболее сложных операций: не все производители кругов способны обеспечить нужное время цикла и стойкость одновременно при обработке комплекта пружин на современных станках.</p>
 
@@ -522,7 +522,7 @@ export const tabContent = [
             </div>
           </div>
 
-          <h4 className="text-xl font-extrabold text-ink">Типовые размеры кругов, мм</h4>
+          <h4 id="spring-wheel-sizes" className="text-xl font-extrabold text-ink scroll-mt-24">Типовые размеры кругов формы 36, мм</h4>
           <div className="overflow-x-auto rounded-lg border border-black/10">
             <table className="w-full text-sm">
               <tbody className="text-ink/80">
@@ -573,7 +573,7 @@ export const tabContent = [
           <p>Время цикла шлифовки одной закладки кассеты даже на пружинах диаметром до 30 мм составляет от 2 до 5 минут; при большом съёме материала — до 10 минут максимум. Подбираем спецификацию под размер и геометрию пружин, материал, мощность станка и тип СОЖ — оптимизируя время цикла, стойкость круга и себестоимость шлифовки одной детали.</p>
 
           <div className="bg-accent/5 border-l-4 border-accent p-6 rounded-r-lg mt-6">
-            <h4 className="font-bold text-lg mb-3 text-accent-dark">Для подбора спецификации укажите в запросе:</h4>
+            <h4 id="spring-wheel-selection" className="font-bold text-lg mb-3 text-accent-dark scroll-mt-24">Что указать для подбора круга для пружин</h4>
             <ul className="list-disc list-inside space-y-2 text-ink/80">
               <li>Модель станка и текущий размер круга</li>
               <li>Диаметр проволоки, наружный диаметр пружины, материал и твёрдость HRC</li>
@@ -592,7 +592,10 @@ export const tabContent = [
       <div>
         <h3 className="text-2xl font-extrabold text-ink mb-4">Зубошлифование</h3>
         <div className="space-y-6 text-ink/80">
-          <p><b>Профильное шлифование</b> зубчатых колёс кругами 4 формы с зерном TG или NQN и высокоэффективной связкой V80 — для лучшего сохранения профиля круга и работы на скорости круга до 80 м/с.</p>
+          <div>
+            <h4 id="profile-gear-grinding" className="mb-2 scroll-mt-24 text-xl font-extrabold text-ink">Круги для профильного зубошлифования</h4>
+            <p>Для профильного шлифования зубчатых колёс применяют круги формы 4 с зерном TG или NQN и связкой V80. Такая связка помогает сохранять профиль круга при скорости до 80 м/с.</p>
+          </div>
 
           <div className="overflow-x-auto rounded-lg border border-black/10">
             <table className="w-full text-sm whitespace-nowrap">
@@ -620,7 +623,10 @@ export const tabContent = [
             </table>
           </div>
 
-          <p><b>Непрерывное (обкатное) шлифование</b> червячными кругами с зерном NQN и связкой V80 — для удержания профиля круга на скорости до 80 м/с:</p>
+          <div>
+            <h4 id="worm-grinding-wheels" className="mb-2 scroll-mt-24 text-xl font-extrabold text-ink">Червячные шлифовальные круги</h4>
+            <p>Для непрерывного обкатного шлифования применяют червячные круги с зерном NQN и связкой V80. В таблице приведены примеры спецификаций и допустимых скоростей.</p>
+          </div>
           <div className="overflow-x-auto rounded-lg border border-black/10">
             <table className="w-full text-xs whitespace-nowrap">
               <tbody className="text-ink/80">
