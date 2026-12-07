@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import StatCounter from '@/components/StatCounter';
 import CatalogSection from '@/components/CatalogSection';
 import { InquiryProvider } from '@/components/InquiryContext';
+import LaboratoryInquiryLink from '@/components/LaboratoryInquiryLink';
 import { tabContent } from '@/lib/tabContent';
 
 const features: Feature[] = [
@@ -245,12 +246,7 @@ export default function Home() {
                   Национальное высокотехнологичное предприятие, 10 дочерних компаний. Среди
                   клиентов — Университет Цинхуа, отраслевые НИИ и более сотни автопроизводителей.
                 </p>
-                <a
-                  href="#form"
-                  className="mt-4 text-[13px] font-extrabold text-accent-dark transition hover:text-accent"
-                >
-                  Запросить оборудование →
-                </a>
+                <LaboratoryInquiryLink />
               </article>
             </Reveal>
           </div>

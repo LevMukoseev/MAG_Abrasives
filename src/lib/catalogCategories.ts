@@ -217,7 +217,7 @@ export const catalogCategories: CatalogCategory[] = [
   {
     slug: 'lab',
     num: '08',
-    title: 'Лабораторные расходники',
+    title: 'Лабораторное оборудование и расходники',
     desc: 'Расходники и оборудование для металлургических лабораторий',
     range: 'по запросу',
     cover: C + 'ya-lab-set.jpg',
