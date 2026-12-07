@@ -7,6 +7,7 @@ const { once } = require('node:events');
 const { test, before, after } = require('node:test');
 const { loadTypeScript } = require('../load-typescript.cjs');
 const { catalogCategories } = loadTypeScript('src/lib/catalogCategories.ts');
+const { applicationPages, applicationPath } = loadTypeScript('src/lib/applicationPages.ts');
 
 // This SMTP sink binds exclusively to loopback. It cannot deliver external mail.
 const messages = [];
@@ -189,4 +190,32 @@ test('SSR has visible catalogue content and all local image/PDF references exist
   const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]));
   const anchors = Array.from(html.matchAll(/href="(?:\/)?#([^"]+)"/g), (match) => match[1]);
   for (const anchor of anchors) assert.ok(ids.has(anchor), `Missing anchor #${anchor}`);
+});
+
+test('application pages retain the 14 tables and prefill the inquiry on direct entry', async () => {
+  const homepage = await (await fetch(base)).text();
+  assert.doesNotMatch(homepage, /<table\b/);
+  let totalTables = 0;
+  for (const { slug, title, category, operation, documents } of applicationPages) {
+    const path = applicationPath(slug);
+    assert.ok(homepage.includes(`href="${path}"`), path);
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get('x-robots-tag') || '', /noindex/, path);
+    const html = await response.text();
+    assert.ok(html.includes(`rel="canonical" href="https://gd-abrasives.ru${path}"`), path);
+    assert.ok(html.includes(`<title>${title} | GD-Abrasives</title>`), path);
+    assert.ok(html.includes(`value="${category}" selected=""`), path);
+    assert.ok(html.includes(`value="${operation}" selected=""`), path);
+    assert.ok(html.includes('id="form"'), path);
+    const tables = html.match(/<table\b/g) ?? [];
+    assert.ok(tables.length > 0, path);
+    totalTables += tables.length;
+    for (const { href } of documents) {
+      assert.ok(html.includes(encodeURI(href)) || html.includes(href), path);
+      assert.equal((await fetch(base + encodeURI(href), { method: 'HEAD' })).status, 200, href);
+    }
+  }
+  assert.equal(totalTables, 14);
+  assert.equal((await fetch(base + applicationPath('unknown-operation'))).status, 404);
 });

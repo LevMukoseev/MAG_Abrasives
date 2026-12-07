@@ -79,6 +79,7 @@ function EffectCell({ effect }: { effect: 'up' | 'down' | 'none' }) {
 
 export const tabContent = [
   {
+    slug: 'roll-grinding',
     title: 'Шлифовка прокатных валков',
     content: (
       <div>
@@ -361,6 +362,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'large-cutoff-wheels',
     title: 'Отрезные круги большого диаметра',
     content: (
       <div>
@@ -493,7 +495,8 @@ export const tabContent = [
     ),
   },
   {
-    title: 'Шлифовка торцев пружин',
+    slug: 'spring-grinding',
+    title: 'Шлифовка торцов пружин',
     content: (
       <div>
         <h3 className="text-2xl font-extrabold text-ink mb-4">Шлифовка торцев пружин</h3>
@@ -583,6 +586,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'gear-grinding',
     title: 'Зубошлифование',
     content: (
       <div>
@@ -689,6 +693,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'centerless-grinding',
     title: 'Бесцентровое шлифование',
     content: (
       <div>
@@ -722,6 +727,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'cylindrical-grinding',
     title: 'Круглое шлифование',
     content: (
       <div>
@@ -755,6 +761,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'surface-grinding',
     title: 'Плоское шлифование',
     content: (
       <div>
@@ -788,6 +795,7 @@ export const tabContent = [
     ),
   },
   {
+    slug: 'rough-grinding',
     title: 'Зачистные круги',
     content: (
       <div>

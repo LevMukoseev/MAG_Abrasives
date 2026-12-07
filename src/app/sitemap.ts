@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL, NON_PRODUCTION } from '@/lib/siteMetadata';
+import { applicationPages, applicationPath } from '@/lib/applicationPages';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (NON_PRODUCTION) return [];
@@ -14,5 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.2,
     },
+    ...applicationPages.map(({ slug }) => ({ url: `${SITE_URL}${applicationPath(slug)}` })),
   ];
 }

@@ -8,15 +8,16 @@ interface InquirySelection {
   source: '' | 'catalog';
 }
 
-const emptySelection: InquirySelection = { category: '', product: '', source: '' };
 const InquiryContext = createContext<{
   selection: InquirySelection;
   select: (selection: InquirySelection) => void;
+  reset: () => void;
 } | null>(null);
 
-export function InquiryProvider({ children }: { children: ReactNode }) {
-  const [selection, select] = useState(emptySelection);
-  return <InquiryContext.Provider value={{ selection, select }}>{children}</InquiryContext.Provider>;
+export function InquiryProvider({ children, initialCategory = '' }: { children: ReactNode; initialCategory?: string }) {
+  const initialSelection: InquirySelection = { category: initialCategory, product: '', source: '' };
+  const [selection, select] = useState(initialSelection);
+  return <InquiryContext.Provider value={{ selection, select, reset: () => select(initialSelection) }}>{children}</InquiryContext.Provider>;
 }
 
 export function useInquiry() {

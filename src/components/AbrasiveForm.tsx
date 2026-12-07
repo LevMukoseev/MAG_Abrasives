@@ -20,9 +20,9 @@ const contactFields = [
   { name: 'machine', label: 'Оборудование', type: 'text', autoComplete: 'off', required: false },
 ] as const;
 
-export default function AbrasiveForm() {
-  const { selection, select } = useInquiry();
-  const [formData, setFormData] = useState(initialFormData);
+export default function AbrasiveForm({ initialOperation = '' }: { initialOperation?: string }) {
+  const { selection, select, reset } = useInquiry();
+  const [formData, setFormData] = useState(() => ({ ...initialFormData, operation: initialOperation }));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const inFlight = useRef(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -72,8 +72,8 @@ export default function AbrasiveForm() {
       }
       setStatus('success');
       setSubmitMessage('Спасибо! Заявка отправлена. Мы свяжемся с вами по указанным контактам.');
-      setFormData(initialFormData);
-      select({ category: '', product: '', source: '' });
+      setFormData({ ...initialFormData, operation: initialOperation });
+      reset();
     } catch {
       setStatus('error');
       setSubmitMessage('Ответ сервера не получен. Данные сохранены в форме. Если заявка срочная, свяжитесь с нами по телефону или email; перед повторной отправкой уточните, получена ли она.');

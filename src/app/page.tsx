@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import AbrasiveForm from '@/components/AbrasiveForm';
 import FeaturesAccordion from '@/components/FeaturesAccordion';
 import type { Feature } from '@/components/FeaturesAccordion';
@@ -8,6 +9,7 @@ import CatalogSection from '@/components/CatalogSection';
 import { InquiryProvider } from '@/components/InquiryContext';
 import LaboratoryInquiryLink from '@/components/LaboratoryInquiryLink';
 import { tabContent } from '@/lib/tabContent';
+import { applicationPages, applicationPath } from '@/lib/applicationPages';
 
 const features: Feature[] = [
   {
@@ -328,11 +330,23 @@ export default function Home() {
           <div className="mx-auto mb-5 max-w-5xl">
             <span className="section-eyebrow">Применение</span>
             <h2 className="text-3xl font-black text-ink sm:text-4xl">Круги для ваших операций</h2>
-            <p className="mt-2 text-sm text-ink/70">Откройте операцию, чтобы посмотреть рекомендации и таблицы спецификаций.</p>
+            <p className="mt-2 text-sm text-ink/70">Выберите операцию, чтобы посмотреть рекомендации и спецификации.</p>
+          </div>
+          <div className="mx-auto mb-4 grid max-w-5xl gap-3 sm:grid-cols-2">
+            {applicationPages.map(({ slug, title, description }) => (
+              <Link
+                key={slug}
+                href={applicationPath(slug)}
+                className="rounded-xl2 border border-ink/10 bg-paper p-4 transition hover:border-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-dark sm:p-5"
+              >
+                <h3 className="font-bold text-accent-dark">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-ink/70">{description}</p>
+              </Link>
+            ))}
           </div>
           <div className="mx-auto max-w-5xl overflow-hidden rounded-xl2 border border-ink/10 bg-paper">
-            {tabContent.map(({ title, content }) => (
-              <details key={title} className="min-w-0 border-b border-ink/10 last:border-b-0">
+            {tabContent.filter(({ slug }) => !applicationPages.some((entry) => entry.slug === slug)).map(({ slug, title, content }) => (
+              <details key={slug} className="min-w-0 border-b border-ink/10 last:border-b-0">
                 <summary className="cursor-pointer px-4 py-3 font-bold leading-snug text-ink marker:text-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-dark sm:px-6">
                   {title}
                 </summary>
