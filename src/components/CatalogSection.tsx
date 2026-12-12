@@ -85,8 +85,7 @@ export default function CatalogSection() {
                 aria-haspopup="dialog"
                 className="group flex h-full w-full flex-col overflow-hidden rounded-xl2 border border-ink/10 bg-paper text-left transition duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-xl hover:shadow-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                {/* Обложка — примерно 40% высоты карточки */}
-                <div className="relative h-[150px] shrink-0 overflow-hidden bg-gradient-to-br from-paper-soft to-[#ece7e0]">
+                <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-white">
                   {c.cover ? (
                     <Image
                       src={c.cover}
@@ -94,7 +93,7 @@ export default function CatalogSection() {
                       aria-hidden
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.06]"
+                      className={`transition-transform duration-300 group-hover:scale-[1.02] ${c.fillCover ? 'object-cover' : 'object-contain'}`}
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center">

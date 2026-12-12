@@ -26,6 +26,7 @@ export interface CatalogCategory {
   range: string;
   /** Обложка карточки. Если не задана — рисуется заглушка. */
   cover?: string;
+  fillCover?: boolean;
   /** Чей это товар — подпись в поп-апе. */
   brand: string;
   /** Тезисы для поп-апа. */
@@ -74,7 +75,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Отрезные круги большого диаметра',
     desc: 'Армированные круги для металлургии — MDCO и LDCO',
     range: 'D500–2000 мм',
-    cover: C + 'ya-ldco-1600.jpg',
+    cover: C + 'ya-ldco-1600-cover.webp',
     brand: 'Jiangsu GD-Abrasives',
     bullets: [
       'Армированные круги MDCO и LDCO для металлургии',
@@ -100,7 +101,8 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Алмазный и эльборовый инструмент',
     desc: 'Производство и заточка осевого режущего инструмента',
     range: 'по запросу',
-    cover: C + 'ya-cbn-1.jpg',
+    cover: C + 'ya-cbn-2.jpg',
+    fillCover: true,
     brand: 'GD-Abrasives',
     bullets: [
       'Алмазные и эльборовые круги для производства и заточки осевого инструмента, заточки червячных фрез, наружного шлифования WC и HSS, внутреннего шлифования',
@@ -122,7 +124,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Алмазные ролики и карандаши',
     desc: 'Правка профиля шлифовальных кругов',
     range: 'по запросу',
-    cover: C + 'gd-dressers.jpg',
+    cover: C + 'dressing-roller-sample-cover.webp',
     brand: 'GD-Abrasives / REZZ / HALNN / Dr.Kaiser / Asahi',
     bullets: [
       'Однокристальные и многокристальные алмазные карандаши, включая гребёнки',
@@ -141,7 +143,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Круги 125–400 мм',
     desc: 'Отрезные и зачистные круги для УШМ и стационарных станков, лепестковые и фибровые круги',
     range: '125–400 мм',
-    cover: C + 'bd-cutting-disc.jpg',
+    cover: C + 'bd-cutting-disc-cover.webp',
     brand: 'Buddies Abrasives',
     bullets: [
       'Отрезные, зачистные, лепестковые, фибровые и комбинированные круги',
@@ -166,7 +168,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Нетканые абразивы',
     desc: 'Нейлоновое волокно для финишной доводки, лепестковые круги',
     range: 'по запросу',
-    cover: C + 'bd-nonwoven-strip.jpg',
+    cover: C + 'bd-nonwoven-strip-cover.webp',
     brand: 'Lion King / Buddies Abrasives',
     bullets: [
       'Зачистные круги из нейлонового волокна — снятие окалины, ржавчины, краски',
@@ -240,7 +242,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Дисковые фрезы',
     desc: 'Твердосплавные дисковые фрезы по металлу',
     range: '20–300 мм',
-    cover: C + 'ya-cutter-1.jpg',
+    cover: C + 'ya-cutter-1-cover.webp',
     brand: 'Партнёрские производства',
     bullets: [
       'Твердосплавные дисковые фрезы 20–300 мм',
@@ -261,7 +263,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Циркулярные пилы',
     desc: 'HSS, CERMET и твердосплав по металлу',
     range: '100–2000 мм',
-    cover: C + 'ya-saw-1.jpg',
+    cover: C + 'gd-saw-hss-cover.webp',
     brand: 'Партнёрские производства',
     bullets: [
       'Пилы HSS, CERMET и с твердосплавными напайками',
@@ -284,6 +286,7 @@ export const catalogCategories: CatalogCategory[] = [
     desc: 'Кованые валки Cr2–Cr5, поставка напрямую с завода',
     range: 'до 1500 мм',
     cover: '/images/roll-photo-2.jpg',
+    fillCover: true,
     brand: 'Changzhou COMPS Metallurgical Equipment',
     bullets: [
       'Кованые рабочие и опорные валки, хром 2–5%',

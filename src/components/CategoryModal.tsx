@@ -93,7 +93,7 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
                     alt={active.caption}
                     fill
                     sizes="(max-width: 768px) 92vw, 520px"
-                    className="object-contain p-2"
+                    className="object-contain"
                   />
                   {total > 1 && (
                     <>
@@ -132,7 +132,7 @@ export default function CategoryModal({ category, onClose }: CategoryModalProps)
                           i === index ? 'border-accent' : 'border-transparent opacity-70 hover:opacity-100'
                         }`}
                       >
-                        <Image src={img.src} alt="" fill sizes="56px" className="object-contain p-1" />
+                        <Image src={img.src} alt="" fill sizes="56px" className="object-contain" />
                       </button>
                     ))}
                   </div>
