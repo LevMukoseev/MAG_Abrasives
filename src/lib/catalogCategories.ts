@@ -193,6 +193,7 @@ export const catalogCategories: CatalogCategory[] = [
     desc: 'Ленты шлифовальные, шкурка в рулонах и листах',
     range: 'по запросу',
     cover: C + 'ya-rolls-paper.jpg',
+    fillCover: true,
     brand: 'Lion King / Buddies Abrasives',
     bullets: [
       'Ленты бесконечные: керамика, цирконий, корунд, карбид кремния',
@@ -222,7 +223,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Лабораторное оборудование и расходники',
     desc: 'Расходники и оборудование для металлургических лабораторий',
     range: 'по запросу',
-    cover: C + 'ya-lab-set.jpg',
+    cover: C + 'ya-lab-set-cover.webp',
     brand: 'Veiyee (LaiZhou Weiyi)',
     bullets: [
       'Отрезные неармированные круги для металлографической резки',
@@ -263,7 +264,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Циркулярные пилы',
     desc: 'HSS, CERMET и твердосплав по металлу',
     range: '100–2000 мм',
-    cover: C + 'gd-saw-hss-cover.webp',
+    cover: C + 'bd-saw-alu-cover.webp',
     brand: 'Партнёрские производства',
     bullets: [
       'Пилы HSS, CERMET и с твердосплавными напайками',
@@ -324,7 +325,7 @@ export const catalogCategories: CatalogCategory[] = [
     title: 'Станки для обработки литья',
     desc: 'Отрезные, шлифовальные и зачистные станки для литейного производства',
     range: 'по запросу',
-    cover: C + 'bd-machine-rotary.jpg',
+    cover: C + 'bd-machine-rotary-cover.webp',
     brand: 'Lion King / Buddies Abrasives',
     bullets: [
       'Отрезные станки для удаления литников и прибылей',
